@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6C5CE7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PawPoint</title>
+
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js">
+    </script>
+
+    <style>
+        /* ============================================
+           PAWPOINT - Complete Styles
+           ============================================ */
+
+        /* CSS Variables */
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #4A3BA8;
+            --primary-light: #A29BFE;
+            --secondary: #FD79A8;
+            --secondary-light: #FFB8D0;
+            --background: #0A0A1A;
+            --background-secondary: #14142A;
+            --card-bg: #1A1A3A;
+            --card-border: #2A2A5A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0D0;
+            --text-muted: #7070A0;
+            --success: #00B894;
+            --success-light: #55EFC4;
+            --warning: #FDCB6E;
+            --danger: #E17055;
+            --info: #74B9FF;
+            --gradient-main: linear-gradient(135deg, #6C5CE7 0%, #FD79A8 100%);
+            --gradient-card: linear-gradient(135deg, #1A1A3A 0%, #2A2A5A 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(253, 121, 168, 0.3));
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 60px rgba(108, 92, 231, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        [data-theme="light"] {
+            --background: #F5F5FA;
+            --background-secondary: #EBEBF0;
+            --card-bg: #FFFFFF;
+            --card-border: #D0D0E0;
+            --text-primary: #1A1A2E;
+            --text-secondary: #4A4A6A;
+            --text-muted: #8A8AAA;
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity var(--transition-medium);
+        }
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-container {
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+        .loading-icon {
+            font-size: 64px;
+            display: block;
+            margin-bottom: var(--spacing-md);
+            animation: bounce 1.5s ease infinite;
+        }
+        .loading-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-lg);
+        }
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--card-border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto var(--spacing-md);
+        }
+        .loading-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        /* Main App */
+        #main-app {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header */
+        #app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--background-secondary);
+            border-bottom: 1px solid var(--card-border);
+            min-height: 60px;
+            flex-shrink: 0;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        .header-icon {
+            font-size: 24px;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        #header-balance {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-light);
+            background: rgba(108, 92, 231, 0.2);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
+        .header-notification {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 4px;
+        }
+        .header-notification .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-md);
+            padding-bottom: calc(80px + var(--spacing-md));
+            scroll-behavior: smooth;
+        }
+        #main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        #main-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #main-content::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            animation: fadeIn var(--transition-medium);
+        }
+        .view.active {
+            display: block;
+        }
+        .view-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            text-decoration: none;
+            min-height: 44px;
+            min-width: 44px;
+        }
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+        .btn-secondary:hover {
+            background: var(--card-border);
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-warning {
+            background: var(--warning);
+            color: var(--background);
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+        .btn-block {
+            width: 100%;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: var(--radius-xl);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-primary {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--primary-light);
+        }
+        .badge-success {
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--success-light);
+        }
+        .badge-danger {
+            background: rgba(225, 112, 85, 0.2);
+            color: var(--danger);
+        }
+        .badge-warning {
+            background: rgba(253, 203, 110, 0.2);
+            color: var(--warning);
+        }
+        .badge-muted {
+            background: var(--card-border);
+            color: var(--text-muted);
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+        }
+        .avatar-lg {
+            width: 64px;
+            height: 64px;
+            font-size: 28px;
+        }
+        .avatar-xl {
+            width: 80px;
+            height: 80px;
+            font-size: 36px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            max-width: 90%;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+            pointer-events: auto;
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast-success {
+            background: var(--success);
+            color: white;
+        }
+        .toast-error {
+            background: var(--danger);
+            color: white;
+        }
+        .toast-warning {
+            background: var(--warning);
+            color: var(--background);
+        }
+
+        /* Skeleton */
+        .skeleton {
+            background: var(--card-border);
+            border-radius: var(--radius-sm);
+            animation: shimmer 1.5s ease infinite;
+            background: linear-gradient(90deg, var(--card-border) 25%, var(--card-bg) 50%, var(--card-border) 75%);
+            background-size: 200% 100%;
+        }
+        .skeleton-text {
+            height: 16px;
+            margin-bottom: 8px;
+        }
+        .skeleton-card {
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--card-border);
+            min-height: 100px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-muted);
+        }
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+        .empty-state-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+        .empty-state-description {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            border: 1px solid var(--card-border);
+            margin-bottom: var(--spacing-md);
+            overflow-x: auto;
+        }
+        .tab {
+            flex: 1;
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-family);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            white-space: nowrap;
+            min-height: 40px;
+        }
+        .tab:hover {
+            color: var(--text-secondary);
+        }
+        .tab.active {
+            background: var(--gradient-main);
+            color: white;
+        }
+        .tab:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Progress */
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: var(--card-border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-main);
+            border-radius: var(--radius-sm);
+            transition: width var(--transition-slow);
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* Bottom Navigation */
+        #bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: var(--background-secondary);
+            border-top: 1px solid var(--card-border);
+            padding: var(--spacing-sm) 0;
+            padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom));
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+            position: relative;
+            min-height: 44px;
+            min-width: 44px;
+        }
+        .nav-item .nav-icon {
+            font-size: 22px;
+        }
+        .nav-item .nav-label {
+            font-size: 10px;
+            font-weight: 500;
+        }
+        .nav-item.active {
+            color: var(--primary-light);
+        }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: var(--gradient-main);
+            border-radius: var(--radius-sm);
+        }
+        .nav-item:hover {
+            color: var(--text-secondary);
+        }
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        /* ============================================
+           HOME VIEW
+           ============================================ */
+        .greeting-section {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--gradient-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+        }
+        .user-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .user-info {
+            flex: 1;
+        }
+        .user-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        .user-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .balance-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-glow);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .balance-amount {
+            display: flex;
+            align-items: baseline;
+            gap: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        .balance-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .balance-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .balance-currency {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .balance-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--success-light);
+        }
+
+        .progress-section {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+        .progress-header span:last-child {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            font-family: var(--font-family);
+            min-height: 80px;
+        }
+        .action-button.primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .action-button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .action-button.primary:active {
+            transform: scale(0.98);
+        }
+        .action-button.secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+        .action-button.secondary:hover {
+            background: var(--card-border);
+            transform: translateY(-2px);
+        }
+        .action-button .action-icon {
+            font-size: 28px;
+        }
+
+        /* ============================================
+           TASK ITEMS
+           ============================================ */
+        .task-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            transition: all var(--transition-medium);
+        }
+        .task-item:hover {
+            border-color: var(--primary);
+        }
+        .task-item-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+        }
+        .task-item-icon {
+            font-size: 28px;
+        }
+        .task-item-title {
+            flex: 1;
+            font-weight: 600;
+        }
+        .task-item-reward {
+            color: var(--success-light);
+            font-weight: 700;
+        }
+        .task-item-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+        .task-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-item-status {
+            font-size: 12px;
+            padding: 2px 12px;
+            border-radius: var(--radius-xl);
+        }
+        .task-item-status.available {
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--success-light);
+        }
+        .task-item-status.completed {
+            background: var(--card-border);
+            color: var(--text-muted);
+        }
+        .task-item-status.expired {
+            background: rgba(225, 112, 85, 0.2);
+            color: var(--danger);
+        }
+        .task-item-status.pending {
+            background: rgba(253, 203, 110, 0.2);
+            color: var(--warning);
+        }
+        .task-item-status.started {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--primary-light);
+        }
+
+        /* ============================================
+           DAILY CALENDAR
+           ============================================ */
+        .daily-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: var(--spacing-sm);
+            margin: var(--spacing-md) 0;
+        }
+        .daily-day {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            transition: all var(--transition-medium);
+            padding: 4px;
+            text-align: center;
+        }
+        .daily-day .day-number {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .daily-day .reward {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        .daily-day.available {
+            border-color: var(--primary);
+            background: rgba(108, 92, 231, 0.1);
+            cursor: pointer;
+        }
+        .daily-day.available .day-number {
+            color: var(--primary-light);
+        }
+        .daily-day.claimed {
+            border-color: var(--success);
+            background: rgba(0, 184, 148, 0.1);
+        }
+        .daily-day.claimed .day-number {
+            color: var(--success-light);
+        }
+        .daily-day.claimed::after {
+            content: '✓';
+            color: var(--success-light);
+            font-size: 12px;
+        }
+        .daily-day.locked {
+            opacity: 0.5;
+        }
+        .daily-day.today {
+            border-color: var(--warning);
+            background: rgba(253, 203, 110, 0.1);
+            box-shadow: 0 0 20px rgba(253, 203, 110, 0.2);
+        }
+        .daily-day.today .day-number {
+            color: var(--warning);
+        }
+
+        /* ============================================
+           LEADERBOARD
+           ============================================ */
+        .leaderboard-podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: var(--spacing-md);
+            padding: var(--spacing-xl) var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        .podium-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            text-align: center;
+        }
+        .podium-item .avatar {
+            width: 48px;
+            height: 48px;
+        }
+        .podium-item .rank-badge {
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .podium-item .username {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .podium-item .score {
+            font-size: 12px;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+        .podium-item.first .avatar {
+            width: 64px;
+            height: 64px;
+            border-color: #FFD700;
+        }
+        .podium-item.first .rank-badge {
+            color: #FFD700;
+        }
+        .podium-item.second .avatar {
+            width: 56px;
+            height: 56px;
+            border-color: #C0C0C0;
+        }
+        .podium-item.second .rank-badge {
+            color: #C0C0C0;
+        }
+        .podium-item.third .avatar {
+            width: 56px;
+            height: 56px;
+            border-color: #CD7F32;
+        }
+        .podium-item.third .rank-badge {
+            color: #CD7F32;
+        }
+
+        .rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .rank-1 {
+            background: #FFD700;
+            color: #8B7500;
+        }
+        .rank-2 {
+            background: #C0C0C0;
+            color: #4A4A4A;
+        }
+        .rank-3 {
+            background: #CD7F32;
+            color: #5C3A1A;
+        }
+        .rank-other {
+            background: var(--card-border);
+            color: var(--text-muted);
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+            transition: all var(--transition-medium);
+            margin-bottom: var(--spacing-sm);
+        }
+        .list-item:hover {
+            background: var(--card-border);
+            transform: translateX(4px);
+        }
+        .list-item-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .list-item-content {
+            flex: 1;
+        }
+        .list-item-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .list-item-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           NOTIFICATIONS
+           ============================================ */
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+            margin-bottom: var(--spacing-sm);
+            transition: all var(--transition-medium);
+            cursor: pointer;
+        }
+        .notification-item.unread {
+            border-left: 4px solid var(--primary);
+            background: rgba(108, 92, 231, 0.05);
+        }
+        .notification-item:hover {
+            transform: translateX(4px);
+        }
+        .notification-item .icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .notification-item .content {
+            flex: 1;
+        }
+        .notification-item .title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .notification-item .message {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: var(--spacing-xs) 0;
+        }
+        .notification-item .time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            max-width: 90%;
+            width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: scaleUp 0.3s ease;
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+        .modal-close:hover {
+            background: var(--card-border);
+        }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+        .modal-body {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+        .modal-footer {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: flex-end;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+        @keyframes scaleUp {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .balance-value {
+                font-size: 32px;
+            }
+            .action-button {
+                padding: var(--spacing-md);
+                min-height: 60px;
+            }
+            .action-button .action-icon {
+                font-size: 24px;
+            }
+            .greeting-section {
+                padding: var(--spacing-md);
+            }
+            .user-avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+            .daily-calendar {
+                gap: var(--spacing-xs);
+            }
+            .daily-day {
+                font-size: 10px;
+                padding: 2px;
+            }
+            .daily-day .day-number {
+                font-size: 12px;
+            }
+            .podium-item .avatar {
+                width: 40px;
+                height: 40px;
+            }
+            .podium-item.first .avatar {
+                width: 52px;
+                height: 52px;
+            }
+            .podium-item.second .avatar,
+            .podium-item.third .avatar {
+                width: 44px;
+                height: 44px;
+            }
+            .action-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+        }
+        @media (max-width: 360px) {
+            .balance-value {
+                font-size: 28px !important;
+            }
+        }
+        @media (min-width: 768px) {
+            #main-content {
+                padding: var(--spacing-xl);
+                padding-bottom: calc(80px + var(--spacing-xl));
+            }
+            .view-content {
+                max-width: 600px;
+            }
+        }
+
+        /* Dev Mode Banner */
+        .dev-mode-banner {
+            background: var(--warning);
+            color: var(--background);
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-md);
+            display: none;
+        }
+        .dev-mode-banner.visible {
+            display: block;
+        }
+
+        /* Focus states */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Streak Display */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: rgba(253, 203, 110, 0.1);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(253, 203, 110, 0.3);
+        }
+        .streak-display .fire {
+            font-size: 18px;
+        }
+        .streak-display .count {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--warning);
+        }
+        .streak-display .label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Admin Panel Styles (minimal for single file) */
+        .admin-section {
+            display: none;
+        }
+        .admin-section.active {
+            display: block;
+        }
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        .admin-stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+        .admin-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        .admin-stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .admin-table th {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .admin-table td {
+            padding: 8px;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 14px;
+        }
+        .admin-table tr:hover td {
+            background: rgba(108, 92, 231, 0.05);
+        }
+
+        .status-badge {
+            padding: 2px 10px;
+            border-radius: var(--radius-xl);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-badge.active {
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--success-light);
+        }
+        .status-badge.suspended {
+            background: rgba(253, 203, 110, 0.2);
+            color: var(--warning);
+        }
+        .status-badge.banned {
+            background: rgba(225, 112, 85, 0.2);
+            color: var(--danger);
+        }
+        .status-badge.inactive {
+            background: var(--card-border);
+            color: var(--text-muted);
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: var(--background);
+        }
+        .admin-login-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            width: 100%;
+            max-width: 380px;
+        }
+        .admin-login-box .logo {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+        }
+        .admin-login-box h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: var(--spacing-sm);
+        }
+        .admin-login-box p {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: var(--spacing-lg);
+        }
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-secondary);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--background);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: var(--font-family);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .login-error {
+            color: var(--danger);
+            font-size: 13px;
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        /* Utility */
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mb-sm {
+            margin-bottom: var(--spacing-sm);
+        }
+        .mb-md {
+            margin-bottom: var(--spacing-md);
+        }
+        .mb-lg {
+            margin-bottom: var(--spacing-lg);
+        }
+        .mt-sm {
+            margin-top: var(--spacing-sm);
+        }
+        .mt-md {
+            margin-top: var(--spacing-md);
+        }
+        .mt-lg {
+            margin-top: var(--spacing-lg);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    LOADING SCREEN
+    ============================================ -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <span class="loading-icon">🐾</span>
+            <h1 class="loading-title">PawPoint</h1>
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+    MAIN APP
+    ============================================ -->
+    <div id="main-app">
+
+        <!-- Header -->
+        <header id="app-header">
+            <div class="header-left">
+                <span class="header-icon">🐾</span>
+                <h1 class="header-title">PawPoint</h1>
+            </div>
+            <div class="header-right">
+                <span id="header-balance">0 PWP</span>
+                <div class="header-notification" id="notification-bell" onclick="showNotifications()">
+                    🔔
+                    <span class="badge" id="notification-badge">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+
+            <!-- HOME VIEW -->
+            <div id="view-home" class="view active">
+                <div class="view-content" id="home-content">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- TASKS VIEW -->
+            <div id="view-tasks" class="view">
+                <div class="view-content" id="tasks-content">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- REFERRALS VIEW -->
+            <div id="view-referrals" class="view">
+                <div class="view-content" id="referrals-content">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- LEADERBOARD VIEW -->
+            <div id="view-leaderboard" class="view">
+                <div class="view-content" id="leaderboard-content">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- PROFILE VIEW -->
+            <div id="view-profile" class="view">
+                <div class="view-content" id="profile-content">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-item active" data-view="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-view="tasks">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tasks</span>
+            </button>
+            <button class="nav-item" data-view="referrals">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Friends</span>
+            </button>
+            <button class="nav-item" data-view="leaderboard">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Rank</span>
+            </button>
+            <button class="nav-item" data-view="profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ============================================
+    JAVASCRIPT - Complete Application
+    ============================================ -->
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const CONFIG = {
+            apiUrl: window.location.hostname === 'localhost' ?
+                'http://localhost:3000' :
+                'https://api.pawpoint.com',
+            apiVersion: 'v1',
+            appName: 'PawPoint',
+            currency: 'PWP',
+            views: ['home', 'tasks', 'referrals', 'leaderboard', 'profile'],
+            dailyRewards: [100, 150, 200, 250, 300, 400, 500],
+            maxStreak: 7
+        };
+
+        // ============================================
+        // STATE
+        // ============================================
+        const AppState = {
+            user: {
+                id: 'demo-user',
+                username: 'PawUser',
+                firstName: 'Paw',
+                lastName: 'User',
+                balance: 12450,
+                totalEarned: 15800,
+                level: 5,
+                levelName: 'Paw Explorer',
+                levelProgress: 68,
+                referralCode: 'PAW123',
+                referralCount: 7,
+                completedTasks: 23,
+                dailyStreak: 4,
+                achievementsCount: 6,
+                status: 'ACTIVE'
+            },
+            tasks: [],
+            referrals: [],
+            leaderboard: [],
+            achievements: [],
+            transactions: [],
+            notifications: [],
+            currentView: 'home',
+            isLoading: false,
+            isTelegram: false,
+            isAdmin: false,
+            theme: 'dark'
+        };
+
+        // ============================================
+        // TELEGRAM SERVICE
+        // ============================================
+        const TelegramService = {
+            webApp: null,
+
+            init() {
+                try {
+                    if (window.Telegram && window.Telegram.WebApp) {
+                        this.webApp = window.Telegram.WebApp;
+                        this.webApp.ready();
+                        this.webApp.expand();
+                        AppState.isTelegram = true;
+                        this.applyTheme();
+                        this.webApp.onEvent('themeChanged', () => this.applyTheme());
+                        console.log('✅ Telegram WebApp initialized');
+                    } else {
+                        console.log('ℹ️ Running outside Telegram (browser mode)');
+                        document.querySelector('.dev-mode-banner')?.classList.add('visible');
+                    }
+                } catch (e) {
+                    console.warn('⚠️ Could not initialize Telegram WebApp:', e);
+                }
+            },
+
+            applyTheme() {
+                if (!this.webApp) return;
+                const theme = this.webApp.themeParams || {};
+                const isDark = this.webApp.colorScheme === 'dark';
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                if (theme.bg_color) document.documentElement.style.setProperty('--background', theme.bg_color);
+                if (theme.text_color) document.documentElement.style.setProperty('--text-primary', theme.text_color);
+                if (theme.button_color) document.documentElement.style.setProperty('--primary', theme.button_color);
+            },
+
+            getInitData() {
+                return this.webApp?.initData || null;
+            },
+
+            getStartParam() {
+                return this.webApp?.initDataUnsafe?.start_param || null;
+            },
+
+            hapticFeedback(type) {
+                try {
+                    this.webApp?.HapticFeedback?.impactOccurred(type || 'light');
+                } catch (e) {}
+            },
+
+            close() {
+                try { this.webApp?.close(); } catch (e) {}
+            }
+        };
+
+        // ============================================
+        // API CLIENT
+        // ============================================
+        const ApiClient = {
+            _token: localStorage.getItem('pawpoint_token') || null,
+
+            get baseUrl() {
+                return `${CONFIG.apiUrl}/api/${CONFIG.apiVersion}`;
+            },
+
+            setToken(token) {
+                this._token = token;
+                if (token) localStorage.setItem('pawpoint_token', token);
+                else localStorage.removeItem('pawpoint_token');
+            },
+
+            getToken() {
+                return this._token;
+            },
+
+            async request(endpoint, options = {}) {
+                const url = `${this.baseUrl}${endpoint}`;
+                const headers = {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                };
+                if (this._token) {
+                    headers['Authorization'] = `Bearer ${this._token}`;
+                }
+
+                try {
+                    const response = await fetch(url, { ...options, headers });
+                    const data = await response.json();
+                    if (!response.ok) {
+                        if (response.status === 401) this.setToken(null);
+                        throw new Error(data.error?.message || 'Request failed');
+                    }
+                    return data;
+                } catch (error) {
+                    console.error('API Error:', error);
+                    throw error;
+                }
+            },
+
+            get(endpoint) { return this.request(endpoint, { method: 'GET' }); },
+            post(endpoint, data) { return this.request(endpoint, { method: 'POST', body: JSON.stringify(data) }); },
+            put(endpoint, data) { return this.request(endpoint, { method: 'PUT', body: JSON.stringify(data) }); },
+            delete(endpoint) { return this.request(endpoint, { method: 'DELETE' }); }
+        };
+
+        // ============================================
+        // DATA STORE (Local fallback for demo)
+        // ============================================
+        const DataStore = {
+            get(key, fallback = null) {
+                try {
+                    const data = localStorage.getItem(`pawpoint_${key}`);
+                    return data ? JSON.parse(data) : fallback;
+                } catch { return fallback; }
+            },
+            set(key, value) {
+                try {
+                    localStorage.setItem(`pawpoint_${key}`, JSON.stringify(value));
+                } catch {}
+            },
+            getDemoTasks() {
+                return [{
+                    id: 't1',
+                    title: 'Join Our Telegram Channel',
+                    description: 'Subscribe to our official channel for updates',
+                    icon: '📢',
+                    taskType: 'TELEGRAM_CHANNEL',
+                    rewardAmount: 200,
+                    status: 'AVAILABLE',
+                    isDaily: false
+                }, {
+                    id: 't2',
+                    title: 'Daily Check-in',
+                    description: 'Check in daily to earn rewards',
+                    icon: '📅',
+                    taskType: 'DAILY',
+                    rewardAmount: 100,
+                    status: 'AVAILABLE',
+                    isDaily: true
+                }, {
+                    id: 't3',
+                    title: 'Visit Our Website',
+                    description: 'Explore the PawPoint website',
+                    icon: '🌐',
+                    taskType: 'WEBSITE',
+                    rewardAmount: 150,
+                    status: 'AVAILABLE',
+                    isDaily: false
+                }, {
+                    id: 't4',
+                    title: 'Follow on Social Media',
+                    description: 'Follow us on Twitter/X',
+                    icon: '🐦',
+                    taskType: 'SOCIAL',
+                    rewardAmount: 100,
+                    status: 'COMPLETED',
+                    isDaily: false
+                }, {
+                    id: 't5',
+                    title: 'Refer a Friend',
+                    description: 'Invite a friend to join PawPoint',
+                    icon: '👥',
+                    taskType: 'CUSTOM',
+                    rewardAmount: 500,
+                    status: 'STARTED',
+                    isDaily: false
+                }];
+            },
+            getDemoAchievements() {
+                return [
+                    { id: 'a1', name: 'First Step', description: 'Complete your first task', icon: '🎯',
+                    requirementType: 'TASKS_COMPLETED', requirementValue: 1, rewardAmount: 50, progress: 1,
+                    isCompleted: true },
+                    { id: 'a2', name: 'Task Master', description: 'Complete 10 tasks', icon: '📋',
+                    requirementType: 'TASKS_COMPLETED', requirementValue: 10, rewardAmount: 200, progress: 7,
+                    isCompleted: false },
+                    { id: 'a3', name: 'Social Butterfly', description: 'Get your first referral', icon: '🦋',
+                    requirementType: 'REFERRALS_COUNT', requirementValue: 1, rewardAmount: 100, progress: 1,
+                    isCompleted: true },
+                    { id: 'a4', name: 'Influencer', description: 'Get 10 referrals', icon: '📢',
+                    requirementType: 'REFERRALS_COUNT', requirementValue: 10, rewardAmount: 500, progress: 3,
+                    isCompleted: false },
+                    { id: 'a5', name: '7-Day Streak', description: 'Daily reward streak for 7 days', icon: '🔥',
+                    requirementType: 'DAILY_STREAK', requirementValue: 7, rewardAmount: 300, progress: 4,
+                    isCompleted: false },
+                    { id: 'a6', name: 'Coin Collector', description: 'Earn 10,000 PWP', icon: '💰',
+                    requirementType: 'TOTAL_EARNED', requirementValue: 10000, rewardAmount: 200, progress: 15800,
+                    isCompleted: true }
+                ];
+            },
+            getDemoTransactions() {
+                return [
+                    { id: 'tx1', type: 'TASK_REWARD', amount: 250, description: 'Task: Join Telegram Channel',
+                        createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString() },
+                    { id: 'tx2', type: 'DAILY_REWARD', amount: 200, description: 'Daily reward - Day 3',
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString() },
+                    { id: 'tx3', type: 'REFERRAL_REWARD', amount: 500, description: 'Referral reward for @friend1',
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString() },
+                    { id: 'tx4', type: 'ACHIEVEMENT_REWARD', amount: 50, description: 'Achievement: First Step',
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString() },
+                    { id: 'tx5', type: 'TASK_REWARD', amount: 150, description: 'Task: Visit Website',
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString() }
+                ];
+            },
+            getDemoNotifications() {
+                return [
+                    { id: 'n1', type: 'TASK_COMPLETED', title: 'Task Completed!',
+                        message: 'You earned 250 PWP from "Join Telegram Channel"', icon: '✅', isRead: false,
+                        createdAt: new Date(Date.now() - 1000 * 60 * 15).toISOString() },
+                    { id: 'n2', type: 'DAILY_REWARD', title: 'Daily Reward Claimed!',
+                        message: 'You earned 200 PWP - Day 3 streak!', icon: '🎁', isRead: false,
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString() },
+                    { id: 'n3', type: 'ACHIEVEMENT_UNLOCKED', title: 'Achievement Unlocked!',
+                        message: 'You unlocked "Social Butterfly" and earned 100 PWP!', icon: '🏆', isRead: true,
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString() },
+                    { id: 'n4', type: 'REFERRAL_REWARDED', title: 'Referral Reward!',
+                        message: 'You earned 500 PWP from a referral!', icon: '👥', isRead: true,
+                        createdAt: new Date(Date.now() - 1000 * 60 * 60 * 8).toISOString() },
+                    { id: 'n5', type: 'LEVEL_UP', title: 'Level Up!', message: 'You reached Level 5 - Paw Explorer!',
+                        icon: '⭐', isRead: true, createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24)
+                        .toISOString() }
+                ];
+            }
+        };
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+
+        function renderHome() {
+            const container = document.getElementById('home-content');
+            const u = AppState.user;
+            const todayEarned = AppState.transactions.filter(t =>
+                new Date(t.createdAt).toDateString() === new Date().toDateString() && t.amount > 0
+            ).reduce((sum, t) => sum + t.amount, 0);
+
+            container.innerHTML = `
+                <div class="greeting-section">
+                    <div class="user-avatar">${u.firstName?.charAt(0) || '👤'}</div>
+                    <div class="user-info">
+                        <h2>${u.firstName || 'Welcome!'}</h2>
+                        <p>Level ${u.level} · ${u.levelName}</p>
+                    </div>
+                    <div class="badge badge-primary">${u.dailyStreak}🔥</div>
+                </div>
+
+                <div class="balance-card">
+                    <div class="balance-amount">
+                        <span class="balance-label">Balance</span>
+                        <span class="balance-value">${u.balance.toLocaleString()}</span>
+                        <span class="balance-currency">PWP</span>
+                    </div>
+                    <div class="balance-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Earned</span>
+                            <span class="stat-value">${u.totalEarned.toLocaleString()} PWP</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Today's Reward</span>
+                            <span class="stat-value" style="color: ${todayEarned > 0 ? 'var(--success-light)' : 'var(--text-muted)'}">
+                                ${todayEarned > 0 ? `+${todayEarned} PWP` : '0 PWP'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>Progress to Level ${u.level + 1}</span>
+                        <span>${Math.round(u.levelProgress)}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: ${u.levelProgress}%;"></div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="action-button primary" onclick="switchView('tasks')">
+                        <span class="action-icon">📋</span>
+                        <span>Complete Tasks</span>
+                    </button>
+                    <button class="action-button secondary" onclick="switchView('referrals')">
+                        <span class="action-icon">👥</span>
+                        <span>Invite Friends</span>
+                    </button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-sm);margin-top:var(--spacing-md);">
+                    <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                        <div style="font-size:24px;font-weight:700;color:var(--primary-light);">${u.completedTasks}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Tasks Done</div>
+                    </div>
+                    <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                        <div style="font-size:24px;font-weight:700;color:var(--success-light);">${u.referralCount}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Referrals</div>
+                    </div>
+                    <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                        <div style="font-size:24px;font-weight:700;color:var(--warning);">${u.achievementsCount}</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Achievements</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="claimDailyReward()" style="margin-top:var(--spacing-md);">
+                    🎁 Claim Daily Reward (+${getDailyRewardAmount()} PWP)
+                </button>
+            `;
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-content');
+            const tasks = DataStore.getDemoTasks();
+
+            if (tasks.length === 0) {
+                container.innerHTML = `
+                    <div class="view-content">
+                        <h2>📋 Tasks</h2>
+                        <div class="empty-state">
+                            <span class="empty-state-icon">🎯</span>
+                            <h3 class="empty-state-title">No Tasks Available</h3>
+                            <p class="empty-state-description">Check back later for new tasks!</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="view-content">
+                    <h2>📋 Tasks</h2>
+                    <p style="color:var(--text-muted);font-size:14px;margin-bottom:var(--spacing-md);">
+                        Complete tasks to earn PWP!
+                    </p>
+                    <div class="tasks-list">
+            `;
+
+            tasks.forEach(task => {
+                const statusClass = task.status.toLowerCase();
+                const statusLabel = task.status;
+                const isCompleted = task.status === 'COMPLETED';
+                const isStarted = task.status === 'STARTED';
+                const isAvailable = task.status === 'AVAILABLE';
+
+                let actionHtml = '';
+                if (isAvailable) {
+                    actionHtml =
+                        `<button class="btn btn-primary btn-sm" onclick="startTask('${task.id}')">▶️ Start</button>`;
+                } else if (isStarted) {
+                    actionHtml =
+                        `<button class="btn btn-warning btn-sm" onclick="verifyTask('${task.id}')">✅ Verify</button>`;
+                } else if (isCompleted) {
+                    actionHtml = `<span style="color:var(--success-light);font-weight:600;">✅ Completed</span>`;
+                } else {
+                    actionHtml = `<span style="color:var(--text-muted);font-size:13px;">⛔ Unavailable</span>`;
+                }
+
+                html += `
+                    <div class="task-item">
+                        <div class="task-item-header">
+                            <span class="task-item-icon">${task.icon || '📌'}</span>
+                            <span class="task-item-title">${task.title}</span>
+                            <span class="task-item-reward">+${task.rewardAmount} PWP</span>
+                        </div>
+                        <div class="task-item-description">${task.description || ''}</div>
+                        <div class="task-item-footer">
+                            <span class="task-item-status ${statusClass}">${statusLabel}</span>
+                            <div style="display:flex;gap:8px;align-items:center;">
+                                ${task.isDaily ? '<span style="font-size:12px;color:var(--text-muted);">📅 Daily</span>' : ''}
+                                ${actionHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function renderReferrals() {
+            const container = document.getElementById('referrals-content');
+            const u = AppState.user;
+            const referralLink = `https://t.me/pawpoint_bot?start=${u.referralCode}`;
+
+            container.innerHTML = `
+                <div class="view-content">
+                    <h2>👥 Referrals</h2>
+
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-sm);margin-bottom:var(--spacing-md);">
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:24px;font-weight:700;color:var(--primary-light);">${u.referralCount}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Total Referrals</div>
+                        </div>
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:24px;font-weight:700;color:var(--success-light);">${Math.floor(u.referralCount * 0.7)}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Active</div>
+                        </div>
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:24px;font-weight:700;color:var(--warning);">${u.referralCount * 500}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">PWP Earned</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display:flex;align-items:center;gap:var(--spacing-sm);margin-bottom:var(--spacing-sm);">
+                            <span style="font-weight:600;">🔗 Your Referral Link</span>
+                        </div>
+                        <div style="display:flex;gap:var(--spacing-sm);">
+                            <input type="text" value="${referralLink}" readonly
+                                   style="flex:1;padding:10px 14px;background:var(--background);border:1px solid var(--card-border);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;">
+                            <button class="btn btn-primary" onclick="copyReferralLink('${referralLink}')">📋 Copy</button>
+                        </div>
+                        <p style="font-size:12px;color:var(--text-muted);margin-top:var(--spacing-sm);">
+                            Share this link with friends and earn 500 PWP per referral!
+                        </p>
+                    </div>
+
+                    <h3 style="margin-top:var(--spacing-lg);margin-bottom:var(--spacing-sm);">Recent Referrals</h3>
+                    <div class="list-item">
+                        <span class="list-item-icon">👤</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">friend1</div>
+                            <div class="list-item-subtitle">Joined 2 days ago · QUALIFIED</div>
+                        </div>
+                        <span style="color:var(--success-light);">+500 PWP</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">👤</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">friend2</div>
+                            <div class="list-item-subtitle">Joined 5 days ago · PENDING</div>
+                        </div>
+                        <span style="color:var(--text-muted);">0 PWP</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">👤</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">friend3</div>
+                            <div class="list-item-subtitle">Joined 1 week ago · QUALIFIED</div>
+                        </div>
+                        <span style="color:var(--success-light);">+500 PWP</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-content');
+            const entries = [
+                { rank: 1, username: 'TopPlayer', score: 45800, isCurrentUser: false },
+                { rank: 2, username: 'EliteUser', score: 32000, isCurrentUser: false },
+                { rank: 3, username: 'CoinMaster', score: 28000, isCurrentUser: false },
+                { rank: 4, username: 'TaskHero', score: 21000, isCurrentUser: false },
+                { rank: 5, username: 'PawUser', score: 15800, isCurrentUser: true },
+                { rank: 6, username: 'RewardSeeker', score: 12000, isCurrentUser: false },
+                { rank: 7, username: 'StreakKing', score: 9500, isCurrentUser: false },
+                { rank: 8, username: 'Achiever', score: 7200, isCurrentUser: false },
+            ];
+
+            const top3 = entries.slice(0, 3);
+            const rest = entries.slice(3);
+
+            let podiumHtml = '';
+            const podiumEmojis = ['🥇', '🥈', '🥉'];
+            const podiumClasses = ['first', 'second', 'third'];
+            top3.forEach((entry, i) => {
+                podiumHtml += `
+                    <div class="podium-item ${podiumClasses[i]}">
+                        <div class="avatar" style="border:3px solid ${i === 0 ? '#FFD700' : i === 1 ? '#C0C0C0' : '#CD7F32'}">
+                            ${entry.username.charAt(0)}
+                        </div>
+                        <div class="rank-badge">${podiumEmojis[i]}</div>
+                        <div class="username">${entry.username}</div>
+                        <div class="score">${entry.score.toLocaleString()} PWP</div>
+                    </div>
+                `;
+            });
+
+            let restHtml = rest.map(entry => {
+                const rankClass = entry.rank === 1 ? 'rank-1' : entry.rank === 2 ? 'rank-2' : entry.rank === 3 ?
+                    'rank-3' : 'rank-other';
+                return `
+                    <div class="list-item" style="${entry.isCurrentUser ? 'border-color:var(--primary);background:rgba(108,92,231,0.1);' : ''}">
+                        <span class="rank ${rankClass}">${entry.rank}</span>
+                        <div class="avatar avatar-sm" style="background:${entry.isCurrentUser ? 'var(--primary)' : 'var(--card-border)'}">
+                            ${entry.username.charAt(0)}
+                        </div>
+                        <div class="list-item-content">
+                            <div class="list-item-title" style="${entry.isCurrentUser ? 'color:var(--primary-light);' : ''}">
+                                ${entry.username} ${entry.isCurrentUser ? '(You)' : ''}
+                            </div>
+                        </div>
+                        <span style="font-weight:700;color:var(--primary-light);">${entry.score.toLocaleString()} PWP</span>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="view-content">
+                    <h2>🏆 Leaderboard</h2>
+                    <div class="tabs">
+                        <button class="tab active">Global</button>
+                        <button class="tab">Weekly</button>
+                        <button class="tab">Monthly</button>
+                    </div>
+                    <div class="leaderboard-podium">${podiumHtml}</div>
+                    <div class="leaderboard-list">${restHtml}</div>
+                    <div style="margin-top:var(--spacing-md);padding:var(--spacing-md);background:var(--card-bg);border-radius:var(--radius-md);text-align:center;">
+                        <span style="color:var(--text-muted);font-size:14px;">Your Rank: #5 · Your Score: 15,800 PWP</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProfile() {
+            const container = document.getElementById('profile-content');
+            const u = AppState.user;
+
+            container.innerHTML = `
+                <div class="view-content">
+                    <div class="card" style="text-align:center;padding:var(--spacing-xl);">
+                        <div class="avatar avatar-xl" style="margin:0 auto var(--spacing-md);">
+                            ${u.firstName?.charAt(0) || '👤'}
+                        </div>
+                        <h2 style="font-size:20px;">${u.firstName || 'User'}</h2>
+                        <p style="color:var(--text-muted);font-size:14px;">@${u.username || 'username'}</p>
+                        <div style="display:flex;gap:var(--spacing-sm);justify-content:center;margin-top:var(--spacing-sm);">
+                            <span class="badge badge-primary">Level ${u.level}</span>
+                            <span class="badge badge-success">${u.dailyStreak}🔥 Day Streak</span>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--spacing-sm);">
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:var(--primary-light);">${u.balance.toLocaleString()}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Balance</div>
+                        </div>
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:var(--success-light);">${u.totalEarned.toLocaleString()}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Total Earned</div>
+                        </div>
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:var(--warning);">${u.completedTasks}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Tasks Done</div>
+                        </div>
+                        <div class="card" style="padding:var(--spacing-md);text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:var(--info);">${u.achievementsCount}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Achievements</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="font-size:16px;margin-bottom:var(--spacing-md);">ℹ️ Account Info</h3>
+                        <div style="display:grid;gap:var(--spacing-sm);">
+                            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                                <span style="color:var(--text-muted);">Referral Code</span>
+                                <span style="font-weight:600;">${u.referralCode}</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                                <span style="color:var(--text-muted);">Referrals</span>
+                                <span style="font-weight:600;">${u.referralCount}</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--card-border);">
+                                <span style="color:var(--text-muted);">Status</span>
+                                <span class="badge badge-success">${u.status}</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:8px 0;">
+                                <span style="color:var(--text-muted);">Joined</span>
+                                <span style="font-size:13px;">Jan 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;gap:var(--spacing-sm);">
+                        <button class="btn btn-secondary btn-block" onclick="showTransactions()">💰 Transaction History</button>
+                        <button class="btn btn-secondary btn-block" onclick="showAchievements()">🏆 Achievements</button>
+                        <button class="btn btn-secondary btn-block" onclick="toggleAdmin()">🛡️ Admin Panel</button>
+                        <button class="btn btn-secondary btn-block" style="color:var(--danger);border-color:var(--danger);" onclick="logoutUser()">
+                            🚪 Logout (Demo)
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // ACHIEVEMENTS VIEW
+        // ============================================
+        function showAchievements() {
+            const achievements = DataStore.getDemoAchievements();
+            let html = `
+                <div class="view-content">
+                    <h2>🏆 Achievements</h2>
+                    <p style="color:var(--text-muted);font-size:14px;margin-bottom:var(--spacing-md);">
+                        ${achievements.filter(a => a.isCompleted).length} of ${achievements.length} unlocked
+                    </p>
+            `;
+
+            achievements.forEach(a => {
+                const progress = Math.min(100, (a.progress / a.requirementValue) * 100);
+                html += `
+                    <div class="card" style="${a.isCompleted ? 'border-color:var(--warning);' : ''}">
+                        <div style="display:flex;align-items:center;gap:var(--spacing-md);">
+                            <span style="font-size:32px;">${a.icon || '🏆'}</span>
+                            <div style="flex:1;">
+                                <div style="font-weight:600;">${a.name}</div>
+                                <div style="font-size:13px;color:var(--text-secondary);">${a.description}</div>
+                                <div style="margin-top:var(--spacing-xs);">
+                                    <div class="progress" style="height:6px;">
+                                        <div class="progress-fill" style="width:${progress}%;"></div>
+                                    </div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                                        ${a.isCompleted ? '✅ Completed' : `${a.progress}/${a.requirementValue}`}
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                ${a.rewardAmount > 0 ? `<div style="color:var(--success-light);font-weight:600;">+${a.rewardAmount} PWP</div>` : ''}
+                                ${a.isCompleted ? '<span style="color:var(--warning);">🌟</span>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            showModal('🏆 Achievements', html);
+        }
+
+        // ============================================
+        // TRANSACTIONS VIEW
+        // ============================================
+        function showTransactions() {
+            const transactions = DataStore.getDemoTransactions();
+            let html = `
+                <div class="view-content">
+                    <h2>💰 Transaction History</h2>
+                    <div style="margin-bottom:var(--spacing-md);">
+                        <div class="tabs">
+                            <button class="tab active">All</button>
+                            <button class="tab">Tasks</button>
+                            <button class="tab">Daily</button>
+                            <button class="tab">Referrals</button>
+                        </div>
+                    </div>
+            `;
+
+            if (transactions.length === 0) {
+                html += `
+                    <div class="empty-state">
+                        <span class="empty-state-icon">💰</span>
+                        <h3 class="empty-state-title">No Transactions</h3>
+                        <p class="empty-state-description">Complete tasks to earn rewards!</p>
+                    </div>
+                `;
+            } else {
+                transactions.forEach(t => {
+                    const isCredit = t.amount > 0;
+                    const icons = {
+                        'TASK_REWARD': '📋',
+                        'DAILY_REWARD': '🎁',
+                        'REFERRAL_REWARD': '👥',
+                        'ACHIEVEMENT_REWARD': '🏆'
+                    };
+                    html += `
+                        <div class="list-item">
+                            <span class="list-item-icon">${icons[t.type] || '💰'}</span>
+                            <div class="list-item-content">
+                                <div class="list-item-title">${t.description}</div>
+                                <div class="list-item-subtitle">${new Date(t.createdAt).toLocaleDateString()}</div>
+                            </div>
+                            <span style="font-weight:700;color:${isCredit ? 'var(--success-light)' : 'var(--danger)'};">
+                                ${isCredit ? '+' : ''}${t.amount} PWP
+                            </span>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div>`;
+            showModal('💰 Transactions', html);
+        }
+
+        // ============================================
+        // NOTIFICATIONS
+        // ============================================
+        function showNotifications() {
+            const notifications = DataStore.getDemoNotifications();
+            const unreadCount = notifications.filter(n => !n.isRead).length;
+
+            let html = `
+                <div class="view-content">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--spacing-md);">
+                        <h2>🔔 Notifications</h2>
+                        ${unreadCount > 0 ? `<button class="btn btn-sm btn-secondary" onclick="markAllRead()">Mark all read</button>` : ''}
+                    </div>
+            `;
+
+            if (notifications.length === 0) {
+                html += `
+                    <div class="empty-state">
+                        <span class="empty-state-icon">🔔</span>
+                        <h3 class="empty-state-title">No Notifications</h3>
+                        <p class="empty-state-description">You're all caught up!</p>
+                    </div>
+                `;
+            } else {
+                notifications.forEach(n => {
+                    html += `
+                        <div class="notification-item ${n.isRead ? '' : 'unread'}" onclick="markRead('${n.id}')">
+                            <span class="icon">${n.icon || '📢'}</span>
+                            <div class="content">
+                                <div class="title">${n.title}</div>
+                                <div class="message">${n.message}</div>
+                                <div class="time">${new Date(n.createdAt).toLocaleDateString()} · ${new Date(n.createdAt).toLocaleTimeString()}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div>`;
+            showModal('🔔 Notifications', html);
+        }
+
+        function markRead(id) {
+            const notifications = DataStore.getDemoNotifications();
+            const n = notifications.find(n => n.id === id);
+            if (n) n.isRead = true;
+            DataStore.set('notifications', notifications);
+            updateNotificationBadge();
+            showNotifications();
+        }
+
+        function markAllRead() {
+            const notifications = DataStore.getDemoNotifications();
+            notifications.forEach(n => n.isRead = true);
+            DataStore.set('notifications', notifications);
+            updateNotificationBadge();
+            showNotifications();
+        }
+
+        function updateNotificationBadge() {
+            const notifications = DataStore.getDemoNotifications();
+            const unread = notifications.filter(n => !n.isRead).length;
+            const badge = document.getElementById('notification-badge');
+            if (badge) {
+                if (unread > 0) {
+                    badge.textContent = unread > 9 ? '9+' : unread;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        // ============================================
+        // DAILY REWARD
+        // ============================================
+        function getDailyRewardAmount() {
+            const streak = AppState.user.dailyStreak;
+            const idx = Math.min(streak, CONFIG.dailyRewards.length - 1);
+            return CONFIG.dailyRewards[idx] || 100;
+        }
+
+        function claimDailyReward() {
+            const amount = getDailyRewardAmount();
+            AppState.user.balance += amount;
+            AppState.user.totalEarned += amount;
+            AppState.user.dailyStreak = Math.min(AppState.user.dailyStreak + 1, CONFIG.maxStreak);
+
+            // Add transaction
+            AppState.transactions.unshift({
+                id: 'tx_' + Date.now(),
+                type: 'DAILY_REWARD',
+                amount: amount,
+                description: `Daily reward - Day ${AppState.user.dailyStreak}`,
+                createdAt: new Date().toISOString()
+            });
+
+            // Add notification
+            const notifications = DataStore.getDemoNotifications();
+            notifications.unshift({
+                id: 'n_' + Date.now(),
+                type: 'DAILY_REWARD',
+                title: 'Daily Reward Claimed!',
+                message: `You earned ${amount} PWP - Day ${AppState.user.dailyStreak} streak!`,
+                icon: '🎁',
+                isRead: false,
+                createdAt: new Date().toISOString()
+            });
+            DataStore.set('notifications', notifications);
+
+            // Update user state
+            DataStore.set('user', AppState.user);
+            updateNotificationBadge();
+            renderHome();
+            showToast(`🎉 Claimed ${amount} PWP!`, 'success');
+            TelegramService.hapticFeedback('medium');
+        }
+
+        // ============================================
+        // TASK ACTIONS
+        // ============================================
+        function startTask(taskId) {
+            const tasks = DataStore.getDemoTasks();
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = 'STARTED';
+                DataStore.set('tasks', tasks);
+                renderTasks();
+                showToast('✅ Task started! Complete the action and verify.', 'success');
+                TelegramService.hapticFeedback('light');
+            }
+        }
+
+        function verifyTask(taskId) {
+            const tasks = DataStore.getDemoTasks();
+            const task = tasks.find(t => t.id === taskId);
+            if (task && task.status === 'STARTED') {
+                task.status = 'COMPLETED';
+                AppState.user.balance += task.rewardAmount;
+                AppState.user.totalEarned += task.rewardAmount;
+                AppState.user.completedTasks += 1;
+
+                // Add transaction
+                AppState.transactions.unshift({
+                    id: 'tx_' + Date.now(),
+                    type: 'TASK_REWARD',
+                    amount: task.rewardAmount,
+                    description: `Task: ${task.title}`,
+                    createdAt: new Date().toISOString()
+                });
+
+                // Add notification
+                const notifications = DataStore.getDemoNotifications();
+                notifications.unshift({
+                    id: 'n_' + Date.now(),
+                    type: 'TASK_COMPLETED',
+                    title: 'Task Completed!',
+                    message: `You earned ${task.rewardAmount} PWP from "${task.title}"`,
+                    icon: '✅',
+                    isRead: false,
+                    createdAt: new Date().toISOString()
+                });
+                DataStore.set('notifications', notifications);
+
+                DataStore.set('tasks', tasks);
+                DataStore.set('user', AppState.user);
+                updateNotificationBadge();
+                renderTasks();
+                renderHome();
+                showToast(`🎉 Task completed! +${task.rewardAmount} PWP`, 'success');
+                TelegramService.hapticFeedback('medium');
+            }
+        }
+
+        // ============================================
+        // REFERRAL
+        // ============================================
+        function copyReferralLink(link) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(link).then(() => {
+                    showToast('📋 Referral link copied!', 'success');
+                }).catch(() => {
+                    fallbackCopy(link);
+                });
+            } else {
+                fallbackCopy(link);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const input = document.createElement('input');
+            input.value = text;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast('📋 Referral link copied!', 'success');
+        }
+
+        // ============================================
+        // ADMIN PANEL (Toggle)
+        // ============================================
+        let adminVisible = false;
+
+        function toggleAdmin() {
+            adminVisible = !adminVisible;
+            if (adminVisible) {
+                renderAdminPanel();
+            } else {
+                document.querySelector('.admin-section')?.remove();
+            }
+        }
+
+        function renderAdminPanel() {
+            const existing = document.querySelector('.admin-section');
+            if (existing) existing.remove();
+
+            const section = document.createElement('div');
+            section.className = 'admin-section active';
+            section.style.cssText = `
+                padding: var(--spacing-md);
+                background: var(--background-secondary);
+                border-radius: var(--radius-lg);
+                margin-top: var(--spacing-md);
+                border: 1px solid var(--card-border);
+            `;
+
+            section.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--spacing-md);">
+                    <h3 style="font-size:18px;">🛡️ Admin Panel</h3>
+                    <button class="btn btn-sm btn-secondary" onclick="toggleAdmin()">Close</button>
+                </div>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value">1,247</div>
+                        <div class="admin-stat-label">Total Users</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value">892</div>
+                        <div class="admin-stat-label">Active Users</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value">4,582</div>
+                        <div class="admin-stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-value">1.2M</div>
+                        <div class="admin-stat-label">PWP Distributed</div>
+                    </div>
+                </div>
+                <div style="margin-top:var(--spacing-md);">
+                    <div class="tabs">
+                        <button class="tab active">Users</button>
+                        <button class="tab">Tasks</button>
+                        <button class="tab">Fraud</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Balance</th>
+                                    <th>Level</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>@pawuser</td>
+                                    <td>12,450 PWP</td>
+                                    <td>5</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td><button class="btn btn-sm btn-secondary">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>@taskmaster</td>
+                                    <td>8,200 PWP</td>
+                                    <td>3</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td><button class="btn btn-sm btn-secondary">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>@suspicious</td>
+                                    <td>150 PWP</td>
+                                    <td>1</td>
+                                    <td><span class="status-badge suspended">Suspended</span></td>
+                                    <td><button class="btn btn-sm btn-secondary">Review</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div style="margin-top:var(--spacing-md);padding:var(--spacing-sm);background:var(--card-bg);border-radius:var(--radius-sm);text-align:center;font-size:12px;color:var(--text-muted);">
+                    ⚠️ Admin Panel is for demonstration. Production requires backend authentication.
+                </div>
+            `;
+
+            const content = document.getElementById('main-content');
+            content.appendChild(section);
+            content.scrollTop = content.scrollHeight;
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function switchView(viewName) {
+            if (!CONFIG.views.includes(viewName)) return;
+
+            AppState.currentView = viewName;
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.view === viewName);
+            });
+
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.add('active');
+
+            // Render content
+            switch (viewName) {
+                case 'home':
+                    renderHome();
+                    break;
+                case 'tasks':
+                    renderTasks();
+                    break;
+                case 'referrals':
+                    renderReferrals();
+                    break;
+                case 'leaderboard':
+                    renderLeaderboard();
+                    break;
+                case 'profile':
+                    renderProfile();
+                    break;
+            }
+
+            TelegramService.hapticFeedback('light');
+        }
+
+        // ============================================
+        // MODAL
+        // ============================================
+        function showModal(title, body) {
+            document.querySelectorAll('.modal-overlay').forEach(el => el.remove());
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal">
+                    <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button>
+                    <div class="modal-title">${title}</div>
+                    <div class="modal-body">${body}</div>
+                </div>
+            `;
+
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.remove();
+            });
+        }
+
+        // ============================================
+        // TOAST
+        // ============================================
+        function showToast(message, type = 'info') {
+            document.querySelectorAll('.toast-container').forEach(el => el.remove());
+
+            const container = document.createElement('div');
+            container.className = 'toast-container';
+
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+
+            container.appendChild(toast);
+            document.body.appendChild(container);
+
+            setTimeout(() => {
+                container.style.opacity = '0';
+                container.style.transform = 'translateX(-50%) translateY(20px)';
+                container.style.transition = 'all 0.3s ease';
+                setTimeout(() => container.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================
+        // USER ACTIONS
+        // ============================================
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                showToast('👋 Logged out (Demo)', 'info');
+                // Reset to demo state
+                window.location.reload();
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        function initApp() {
+            console.log('🐾 PawPoint Frontend initializing...');
+
+            // Load state from localStorage
+            const savedUser = DataStore.get('user');
+            if (savedUser) {
+                Object.assign(AppState.user, savedUser);
+            }
+
+            // Initialize Telegram
+            TelegramService.init();
+
+            // Load demo data
+            AppState.tasks = DataStore.getDemoTasks();
+            AppState.achievements = DataStore.getDemoAchievements();
+            AppState.transactions = DataStore.getDemoTransactions();
+
+            // Load notifications
+            const savedNotifications = DataStore.get('notifications');
+            if (savedNotifications) {
+                AppState.notifications = savedNotifications;
+            } else {
+                AppState.notifications = DataStore.getDemoNotifications();
+                DataStore.set('notifications', AppState.notifications);
+            }
+
+            updateNotificationBadge();
+
+            // Render initial view
+            renderHome();
+
+            // Show main app
+            document.getElementById('main-app').style.display = 'flex';
+            document.getElementById('loading-screen').classList.add('hidden');
+
+            console.log('✅ PawPoint Frontend ready!');
+            console.log('📱 Running in', AppState.isTelegram ? 'Telegram' : 'Browser', 'mode');
+        }
+
+        // ============================================
+        // NAVIGATION EVENTS
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation click handlers
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const view = item.dataset.view;
+                    if (view) switchView(view);
+                });
+            });
+
+            // Start app
+            initApp();
+        });
+
+        // Handle errors
+        window.addEventListener('error', (e) => {
+            console.error('Application error:', e.error);
+            if (document.querySelector('#main-app')) {
+                showToast('Something went wrong. Please try again.', 'error');
+            }
+        });
+
+        // Handle unhandled promise rejections
+        window.addEventListener('unhandledrejection', (e) => {
+            console.error('Unhandled rejection:', e.reason);
+        });
+
+        // Console helpers
+        console.log(`
+        🐾 PawPoint Frontend
+
+        🔧 Commands:
+        - switchView('home')  → Go to Home
+        - switchView('tasks')  → Go to Tasks
+        - switchView('referrals') → Go to Referrals
+        - switchView('leaderboard') → Go to Leaderboard
+        - switchView('profile') → Go to Profile
+        - showToast('message', 'type') → Show toast
+        - showModal('title', 'body') → Show modal
+        - toggleAdmin() → Toggle Admin Panel
+        `);
+
+        console.log('📋 API Endpoints (for backend integration):');
+        console.log('  GET  /api/v1/me');
+        console.log('  GET  /api/v1/tasks');
+        console.log('  POST /api/v1/tasks/:id/complete');
+        console.log('  GET  /api/v1/daily-reward');
+        console.log('  POST /api/v1/daily-reward/claim');
+        console.log('  GET  /api/v1/me/referrals');
+        console.log('  GET  /api/v1/leaderboard');
+        console.log('  GET  /api/v1/me/achievements');
+        console.log('  GET  /api/v1/me/transactions');
+        console.log('  GET  /api/v1/me/notifications');
+    </script>
+
+</body>
+</html>
